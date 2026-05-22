@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <title>🧩 Sudoku</title>
+        <meta charset="utf-8">
+        <link rel="shortcut icon" href="Resimler\sudoku_Ana_Ekran.ico">
+    <link rel="stylesheet" href="style_Sudoku.css">
+    </head>
+    <body>
+        <a href="index.html" class="back-button">
+            <img src="Resimler\Oyun_ekranına_dönme.png" alt="Ana Menüye Dön">
+        </a>
+
+        <div id="tutorial-modal" class="tutorial-overlay">
+            <div class="tutorial-content">
+                <h2>Nasıl Oynanır? 🧩</h2>
+                <ul id="tutorial-steps">
+                    <li>Her satırda 1-6 arası sayılar <b>bir kez</b> bulunmalıdır.</li>
+                    <li>Her sütunda 1-6 arası sayılar <b>bir kez</b> bulunmalıdır.</li>
+                    <li>Kalın çizgilerle ayrılmış <b>2x3'lük kutularda</b> sayılar eşsiz olmalıdır.</li>
+                    <li>Sadece <b>1 ile 6</b> arasındaki rakamları kullanabilirsin.</li>
+                </ul>
+                <button onclick="closeTutorial()" class="btn-new">Anladım, Başla!</button>
+            </div>
+        </div>
+        
+        <div class="game-container">
+
+            <h1> 🧩 Sudoku </h1>
+
+            <button id="music-toggle" onclick="toggleMusic()">🔇</button>
+            <audio id="bg-music" loop>
+                <source src="Sesler/The Handsome Family - Far From Any Road.mp3" type="audio/mpeg">
+            </audio>
+            
+            <button onclick="toggleTheme()">🌙 / ☀️</button>
+
+            <div class="info-bar">
+                <span id="score">Puan: 0</span>
+                <span id="lives">❤️❤️❤️</span>
+                <span id="timer">0 sn</span>
+            </div>
+        
+            <div id="highScore">En Yüksek Skor: 0</div>
+
+            <h3 id="levelText"></h3>
+
+            <div id="grid"></div>
+
+            <p id="status"></p>
+
+            <div class="buttons">
+                <button onclick="newGame()">Yeni Oyun</button>
+                <button onclick="clearBoard()">Hataları Temizle</button>
+            </div>
+        </div>
+        <script src="script_Sudoku.js"></script>
+    </body>
+</html>

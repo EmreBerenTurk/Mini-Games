@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Lingo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="Resimler\Lingo_icon.ico">
+    <link rel="stylesheet" href="style_Lingo.css">
+</head>
+
+<body>
+        <a href="index.html" class="back-button">
+            <img src="Resimler\Oyun_ekranına_dönme.png" alt="Ana Menüye Dön">
+        </a>
+    
+        <div class="top-bar">
+            <button id="music-toggle" onclick="toggleMute()" style="margin-right: 10px;">🔊</button>
+            <button onclick="openHelp()">📘</button>
+        </div>
+        <div id="nameModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="icon">👋</div>
+                <h2>Lingo'ya Hoş Geldin!</h2>
+                <p>Yarışmaya başlamadan önce adını öğrenebilir miyim?</p>
+                <input id="userNameInput" type="text" placeholder="Adınız..." style="letter-spacing: normal; margin-bottom: 15px;">
+                <button class="guess-btn" onclick="saveName()">Oyuna Başla</button>
+            </div>
+        </div>
+
+        <audio id="win-sound">
+            <source src="Sesler/Lingo_kazanma_sesi.wav" type="audio/mpeg">
+        </audio>
+
+        <audio id="lose-sound">
+            <source src="Sesler/Lingo_kaybetme_sesi.wav" type="audio/mpeg">
+        </audio>
+
+    <div class="game-container">
+
+        <h1>LINGO</h1>
+
+        <div class="top-bar">
+            <div id="timer">⏳ 60</div>
+            <button onclick="newGame()">🔄</button>
+        </div>
+
+        <div id="grid"></div>
+
+        <input id="input" maxlength="5" placeholder="5 haneli sayı" type="tel" inputmode="numeric">
+
+        <button class="guess-btn" onclick="guess()">TAHMİN ET</button>
+
+        <h3 id="status"></h3>
+
+    </div>
+
+    <div id="helpModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>📘 Lingo Nasıl Oynanır?</h2>
+
+        <p>🎯 Amaç: 5 basamaklı gizli sayıyı 6 tahminde bulmak.</p>
+
+        <ul>
+            <li>🟩 Yeşil: Doğru rakam doğru yerde</li>
+            <li>🟨 Sarı: Rakam var ama yanlış yerde</li>
+            <li>⬛ Gri: Rakam hiç yok</li>
+        </ul>
+
+        <p>⏳ 60 saniye içinde tahmin et!</p>
+
+        <button onclick="closeHelp()">Anladım</button>
+    </div>
+</div>
+<div id="tutorial" class="modal hidden">
+
+    <div class="modal-content">
+
+        <div class="slide active">
+            <div class="icon">🎯</div>
+            <h2>Hoş geldin!</h2>
+            <p>5 haneli gizli sayıyı bulmaya çalış.</p>
+        </div>
+
+        <div class="slide">
+            <div class="icon">🟩</div>
+            <h2>Yeşil</h2>
+            <p>Doğru rakam doğru yerde.</p>
+        </div>
+
+        <div class="slide">
+            <div class="icon">🟨</div>
+            <h2>Sarı</h2>
+            <p>Rakam var ama yanlış yerde.</p>
+        </div>
+
+        <div class="slide">
+            <div class="icon">⬛</div>
+            <h2>Gri</h2>
+            <p>Rakam gizli sayıda yok.</p>
+        </div>
+
+        <div class="tutorial-buttons">
+            <button onclick="prevSlide()">⬅</button>
+            <button onclick="nextSlide()">➡</button>
+            <button onclick="closeTutorial()">Başla 🎮</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="script_Lingo.js"></script>
+</body>
+</html>

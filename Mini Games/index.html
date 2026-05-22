@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+    <body>
+        <div class="main-music-control">
+            <button id="main-music-toggle" onclick="toggleMainMusic()">🔇</button>
+        </div>
+
+        <audio id="main-bg-music" loop>
+            <source src="Sesler/giris_muzigi.wav" type="audio/mpeg">
+        </audio>
+
+        <div class="menu-container">
+            <h1 class="main-title">Mini Games</h1>
+    
+            <div class="game-grid">
+                <a href="sudoku.html" class="game-card sudoku">
+                    <div class="card-content">
+                        <div class="icon">🧩</div>
+                        <h2>Sudoku</h2>
+                        <p>Mantığını konuştur, sayıları diz!</p>
+                        <span class="play-btn">Oyna</span>
+                    </div>
+                </a>
+
+                <a href="lingo.html" class="game-card lingo">
+                    <div class="card-content">
+                        <div class="icon">🔢</div>
+                        <h2>Lingo</h2>
+                        <p>5 basamaklı gizli sayıyı bul!</p>
+                        <span class="play-btn">Oyna</span>
+                    </div>
+                </a>
+
+                <a href="Labirent.html" class="game-card Labirent">
+                    <div class="card-content">
+                        <div class="icon">🌀</div>
+                        <h2>Labirent</h2>
+                        <p>Yarım kalpleri birleştir!</p>
+                        <span class="play-btn">Oyna</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>

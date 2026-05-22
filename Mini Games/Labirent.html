@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalp Labirenti</title>
+    <link rel="shortcut icon" href="Resimler/Kalp_Ana_Ekran.ico">
+    <link rel="stylesheet" href="style_Labirent.css">
+</head>
+<body>
+    <a href="index.html" class="back-button">
+        <img src="Resimler\Oyun_ekranına_dönme.png"alt="Ana Menüye Dön">
+    </a>
+    <div id="levelPreview" style="display:none;">
+        <div class="preview-box">
+            <h2 id="previewTitle"></h2>
+            <p id="previewStory"></p>
+            <button onclick="startSelectedLevel()">BAŞLA</button>
+            <button onclick="backToMenu()">GERİ</button>
+        </div>
+    </div>
+    <div id="gameMessage"></div>
+    
+    <div id="gameGuide">
+        <div class="guide-content">
+            <h2>💖 Kalp Labirenti Rehberi</h2>
+            <p>İki yarım kalbi birleştirmeye hazır mısın?</p>
+            <div class="guide-steps">
+                <p><strong>1. Adım:</strong> Kadın karakteri (Kırmızı kalp) <b>Yeşil Noktaya</b> götürün.</p>
+                <p><strong>2. Adım:</strong> Kadın oradayken, Erkek  (Mavi Kalp) <b>Gülleri</b> toplamalıdır.</p>
+                <p><strong>3. Adım:</strong> Tüm güller toplandığında <b>Buluşun!</b></p>
+            </div>
+            <button onclick="startGame()">OYUNA BAŞLA</button>
+        </div>
+    </div>
+    
+    <div id="levelMenu" style="display:none;">
+    <div class="menu-box">
+        <h2>Seviye Seç</h2>
+        <button class="level-btn" onclick="selectLevel(0)" id="lvl0">Seviye 1</button>
+        <button class="level-btn" onclick="selectLevel(1)" id="lvl1">Seviye 2</button>
+        <button class="level-btn" onclick="selectLevel(2)" id="lvl2">Seviye 3</button>
+    </div>
+</div>
+
+    <h2 id="levelText"></h2>
+    <div id="status-bar">
+        <div id="flower-display"></div>
+    </div>
+    <div id="hikayeKutusu"></div>
+    <div class="game-wrapper">
+        <canvas id="game" width="500" height="500"></canvas> <!-- 600'den 500'e çektik -->
+    </div>
+
+    <div id="controls">
+        Erkek: WASD | Kadın: OK TUŞLARI
+    </div>
+        <div id="levelCompleteScreen" style="display:none;">
+        <div class="complete-box">
+            <h2>❤️ Tebrikler!</h2>
+            <p id="completeText"></p>
+
+            <div id="stars">
+                ⭐ ⭐ ⭐
+            </div>
+
+            <button onclick="nextLevel()">Sonraki Seviye</button>
+            <button onclick="goMenu()">Menüye Dön</button>
+        </div>
+    </div>
+
+    <script src="script_Labirent.js"></script>
+</body>
+</html>
